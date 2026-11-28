@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Sriniranjini (Sri) Paulsamy, ACA: former audit firm Partner, CPA candidate, CISA exam planned Spring 2027, M.S. Accounting & Analytics at UT Dallas. Available in the Washington DC area from late December 2026.">
-<style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Work samples index */
+#work, #crowe, #analytics, #cases2{scroll-margin-top:120px}
+.work-grid{display:grid; grid-template-columns:1fr; gap:0; border-top:3px solid var(--ink); margin-top:8px}
+.work-card{display:grid; align-content:start; gap:6px; padding:18px 0; border-bottom:1px solid var(--rule); color:inherit; text-decoration:none}
+.work-card:hover h3, .work-card:focus h3{color:var(--accent)}
+.work-card .wk{font-family:var(--label); font-weight:700; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent)}
+.work-card h3{margin:0; font-family:var(--display); font-size:24px; line-height:1.2}
+.work-card p{margin:0; font-size:15.5px; color:var(--muted); max-width:60ch}
+.work-card .go{font-family:var(--label); font-weight:700; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase}
+.mast-link{font-family:var(--label); font-weight:700; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); text-decoration:none; margin-left:auto; margin-right:14px}
+@media (min-width:760px){ .work-grid{grid-template-columns:repeat(3,1fr); gap:0 28px} }
+</style>
 <title>Sri Paulsamy Profile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -320,7 +332,7 @@ h2[id], #record, #case, #looking, #four{scroll-margin-top:120px}
   <div class="wrap">
     <div class="mast-top">
       <span class="wordmark">The <i>Ledger</i> Profile</span>
-      <span class="issue label">Nov 2026</span>
+      <a class="mast-link" href="#work">Work samples</a><span class="issue label">Nov 2026</span>
     </div>
     <nav class="editions" id="editions" aria-label="Choose an edition for your role"></nav>
   </div>
@@ -409,6 +421,18 @@ h2[id], #record, #case, #looking, #four{scroll-margin-top:120px}
   </section>
   <div id="chapters"></div>
 
+  <section class="sec" aria-labelledby="work-h" id="work">
+    <div class="wrap chapter">
+      <div class="ch-head"><span class="ch-no">Work</span><h2 id="work-h">Work samples</h2></div>
+      <p style="margin:0 0 14px; max-width:64ch">Three projects, each summarized below with results and tools. Link straight to any of them: sripaulsamy.github.io/#case, #crowe or #analytics.</p>
+      <div class="work-grid">
+        <a class="work-card" href="#case"><span class="wk">Automation · Teaching assistant</span><h3>Teaming evaluation system</h3><p>A reusable web form and Google Sheet that consolidated 720+ peer feedbacks for 90+ students, cutting days of work to hours.</p><span class="go">See the case and demo ↓</span></a>
+        <a class="work-card" href="#crowe"><span class="wk">Advisory · Case competition</span><h3>Fraud strategy for an insurer</h3><p>Crowe Fall 2026 team recommendation: three-lane claims routing and a financial model with about $212M of fraud avoided and payback around month 18.</p><span class="go">See the case ↓</span></a>
+        <a class="work-card" href="#analytics"><span class="wk">Audit analytics · Course project</span><h3>Revenue testing with data</h3><p>IDEA, Tableau and Alteryx tests on $85.5M of fraud-year revenue: three-way match, credit limits and trial balance reconciliation.</p><span class="go">See the case ↓</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" aria-labelledby="case-h" id="case">
     <div class="wrap chapter">
       <div class="ch-head"><span class="ch-no">Case</span><h2 id="case-h">Inside a project: the teaming evaluation</h2></div>
@@ -477,7 +501,7 @@ h2[id], #record, #case, #looking, #four{scroll-margin-top:120px}
   <section class="sec" aria-labelledby="cases2-h" id="cases2">
     <div class="wrap chapter">
       <div class="ch-head"><span class="ch-no">Cases</span><h2 id="cases2-h">Two more projects: advising on a decision, and testing revenue with data</h2></div>
-      <div class="case-intro">
+      <div class="case-intro" id="crowe">
         <div>
           <h3 style="margin:0 0 .4em">Crowe Fall 2026 National Case Competition: a fraud strategy for an insurer</h3>
           <p>Working on a cross-disciplinary team of four, Sri helped build a board-ready recommendation for a fictional insurer facing deepfake claims fraud. The team estimated about $180M a year in fraud-related payments and proposed three layers of defense (verified photo capture, forensic detection and ring detection) feeding one evidence score. That score routes each claim to a green, amber or red lane, so roughly 88% of claims are still paid in about two days.</p>
@@ -490,7 +514,7 @@ h2[id], #record, #case, #looking, #four{scroll-margin-top:120px}
           <div><b>4 phases</b><span>gated rollout with success measures</span></div>
         </div>
       </div>
-      <div class="case-intro" style="margin-top:40px">
+      <div class="case-intro" id="analytics" style="margin-top:40px">
         <div>
           <h3 style="margin:0 0 .4em">Audit analytics: testing revenue at a medical device maker (course project)</h3>
           <p>For a fictional joint-replacement maker with a history of channel stuffing, a four-person team tested $85.5M of fraud-year revenue and the current audit year. Sri led the IDEA analysis and the Tableau visuals. The work verified the three-way match across separate source tables (1,165 of 1,168 orders matched; the two exceptions were both booked on December 31), found that every customer had exceeded its credit limit, and reconciled the current-year data to the trial balance in Alteryx, flagging a large receivables gap for follow-up.</p>
