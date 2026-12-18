@@ -68,6 +68,20 @@ button{font:inherit}
 .editions::-webkit-scrollbar{display:none}
 .ed{flex:none; font-family:var(--label); font-weight:600; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:none; border:0; border-bottom:2px solid transparent; padding:6px 8px; cursor:pointer; white-space:nowrap}
 .ed:hover{color:var(--ink)}
+.sections{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; margin:0 -4px; padding:2px 4px}
+.sections::-webkit-scrollbar{display:none}
+.sx{flex:none; font-family:var(--label); font-weight:700; font-size:13.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); background:none; border:0; border-bottom:2px solid transparent; padding:6px 10px; cursor:pointer; white-space:nowrap}
+.sx:hover{color:var(--accent)}
+.sx[aria-current="true"]{color:var(--accent); border-bottom-color:var(--accent)}
+.lens{display:flex; align-items:center; gap:6px; border-top:1px solid var(--rule); padding-top:4px; min-width:0}
+.lens .editions{margin:0; flex:1; min-width:0}
+.lens .ed{font-size:12px; padding:5px 7px}
+.lens-lab{flex:none; color:var(--muted); font-size:11px; letter-spacing:.08em}
+@media (max-width:560px){
+  .sx{font-size:12px; letter-spacing:.04em; padding:6px 7px}
+  .lens-lab{display:none}
+  .sections,.lens .editions{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent)}
+}
 .ed[aria-current="true"]{color:var(--accent); border-bottom-color:var(--accent)}
 
 /* Sheet */
@@ -332,13 +346,21 @@ h2[id], #record, #case, #looking, #four{scroll-margin-top:120px}
   <div class="wrap">
     <div class="mast-top">
       <span class="wordmark">The <i>Ledger</i> Profile</span>
-      <a class="mast-link" href="#work">Work samples</a><span class="issue label">Nov 2026</span>
+      <span class="issue label">Dec 2026</span>
     </div>
-    <nav class="editions" id="editions" aria-label="Choose an edition for your role"></nav>
+    <nav class="sections" id="sections" aria-label="Page sections">
+      <button class="sx" type="button" data-t="experience" aria-current="true">Experience</button>
+      <button class="sx" type="button" data-t="work" aria-current="false">Work samples</button>
+      <button class="sx" type="button" data-t="credentials" aria-current="false">Credentials</button>
+      <button class="sx" type="button" data-t="about" aria-current="false">About</button>
+      <button class="sx" type="button" data-t="contact" aria-current="false">Contact</button>
+    </nav>
+    <div class="lens" id="lens"><span class="lens-lab label">Viewing for</span><nav class="editions" id="editions" aria-label="Choose a role view"></nav></div>
   </div>
 </header>
 
 <main class="sheet">
+  <div class="grp" id="g-experience">
   <section class="wrap cover" aria-labelledby="headline">
     <div class="kicker label" id="kicker">Profile</div>
     <h1 id="headline"></h1>
@@ -363,42 +385,6 @@ h2[id], #record, #case, #looking, #four{scroll-margin-top:120px}
       <p class="ck-src">Criteria drawn from published hiring research: <a href="https://theiia.org/en/content/communications/press-releases/2024/april/new-internal-audit-foundation-report-finds-changing-risk-landscape-will-require-shift-in-hiring-trends" target="_blank" rel="noopener">IIA Internal Audit Foundation (2024)</a>, <a href="https://www.kenan-flagler.unc.edu/news/what-big-4-recruiters-are-really-looking-for/" target="_blank" rel="noopener">UNC Kenan-Flagler on Big 4 recruiting</a>, <a href="https://www.kent.edu/node/1022920" target="_blank" rel="noopener">Kent State on AI audit tools and new hires</a>, and <a href="https://roberthalf.com/management-resources/blog/a-look-ahead-internal-audit-hiring-and-salary-trends" target="_blank" rel="noopener">Robert Half on internal audit hiring</a>.</p>
     </div>
   </section>
-  <section class="sec" aria-labelledby="four-h" id="four">
-    <div class="wrap chapter">
-      <div class="ch-head"><span class="ch-no">4</span><h2 id="four-h">The four traits recruiters weigh</h2></div>
-      <p class="note-inline" style="margin:0">Big 4 recruiters look for work ethic, communication, leadership and culture fit, and read leadership in officer and volunteer roles. Here is Sri on each, with the people who saw it.</p>
-      <div class="four">
-        <article class="trait4"><div class="t-top"><span class="t-no">i</span><h3>Work ethic</h3></div>
-          <ul><li>GPA 3.6 in a STEM M.S. while working as a TA and researcher.</li><li>B.Com 7th rank among about 5,000 students.</li><li>Chartered Accountant and audit Partner; CPA candidate (AUD planned Spring 2027); CISA and CIA planned.</li></ul>
-          <q>She was also reliable in all the unglamorous ways that matter. She was on time every session and handled what needed doing before I asked.”<small>Tyler Alley, Managing Principal, Rose City Partners</small></q></article>
-        <article class="trait4"><div class="t-top"><span class="t-no">ii</span><h3>Communication</h3></div>
-          <ul><li>Teaching assistant for several UT Dallas faculty.</li><li>Trained audit clerks and finance teams; teaches Tamil to children.</li><li>Treasurer, University Toastmasters of Dallas (elected Nov 2026).</li></ul>
-          <q>Sri was an excellent communicator who kept projects moving forward through timely updates and thoughtful collaboration.”<small>Marie Cloud, supervisor, summer student role</small></q></article>
-        <article class="trait4"><div class="t-top"><span class="t-no">iii</span><h3>Leadership</h3></div>
-          <ul><li>Treasurer, University Toastmasters of Dallas.</li><li>Audit firm Partner with signing authority.</li><li>Sub-committee member, ICAI Dallas-Fort Worth; helped organize the ICAI International Conference with ICAI India, New Delhi (350+ attendees).</li><li>Full-day volunteer at the IIA Super Conference at UT Dallas (700+ professionals).</li></ul>
-          <q>…a responsible and dependable leader and a delight to work with.”<small>Sindhuri Balaraman, Financial Analyst, 20Cube Logistics</small></q></article>
-        <article class="trait4"><div class="t-top"><span class="t-no">iv</span><h3>Culture fit</h3></div>
-          <ul><li>Team entries: Crowe Fall 2026 case competition, two team analytics projects, a 3-person research team.</li><li>Active in The Accounting Club, AI Biz, EnVision and the International Student Association.</li><li>Volunteer accountant and teacher at Agasthiar Academy.</li></ul>
-          <q>Smart, proactive, and adds value beyond the job description. I'd work with her again without hesitation.”<small>Tyler Alley, Managing Principal, Rose City Partners</small></q></article>
-      </div>
-      <p class="four-src">Traits from <a href="https://www.kenan-flagler.unc.edu/news/what-big-4-recruiters-are-really-looking-for/" target="_blank" rel="noopener">UNC Kenan-Flagler, "What Big 4 recruiters are really looking for"</a>. Quotes are from LinkedIn recommendations.</p>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="want-h" id="looking">
-    <div class="wrap chapter">
-      <div class="ch-head"><span class="ch-no">Wanted</span><h2 id="want-h">What she's looking for</h2></div>
-      <dl class="want">
-        <div><dt>Roles</dt><dd id="want-roles"></dd></div>
-        <div><dt>Level</dt><dd>Internship; staff accountant or associate; experienced associate or senior.</dd></div>
-        <div><dt>Where and when</dt><dd>Dallas, Chicago or the Washington DC area; open to relocation. From January 2027, internship or full-time, 40 hours a week.</dd></div>
-        <div><dt>Setting</dt><dd>On-site, hybrid or remote. Client-site travel is welcome.</dd></div>
-        <div><dt>Work authorization</dt><dd>F-1 student. Internship via CPT; after graduation in May 2027, eligible for up to 36 months of STEM OPT.</dd></div>
-        <div><dt>The right team</dt><dd>Hands-on exposure across business areas, building toward a leadership role. Audit work that uses data analytics and AI. A team that plans ahead and keeps a sustainable pace.</dd></div>
-      </dl>
-    </div>
-  </section>
-
   <section class="sec" aria-label="Introduction">
     <div class="wrap lede-grid">
       <div class="lede" id="lede"></div>
@@ -420,7 +406,9 @@ h2[id], #record, #case, #looking, #four{scroll-margin-top:120px}
     <div class="wrap"><blockquote><p>I've signed the opinion, so I know what a reviewer needs to see in the file.</p><footer>Sri Paulsamy, former audit firm Partner</footer></blockquote></div>
   </section>
   <div id="chapters"></div>
+  </div>
 
+  <div class="grp" id="g-work">
   <section class="sec" aria-labelledby="work-h" id="work">
     <div class="wrap chapter">
       <div class="ch-head"><span class="ch-no">Work</span><h2 id="work-h">Work samples</h2></div>
@@ -530,11 +518,64 @@ h2[id], #record, #case, #looking, #four{scroll-margin-top:120px}
       <p class="note-inline">Both cases use fictional companies from the competition and the course. Summaries are in Sri’s words; case materials and teammates’ work are not posted.</p>
     </div>
   </section>
+  </div>
 
-  <section class="sec" aria-labelledby="qa-h">
+  <div class="grp" id="g-credentials">
+  <section class="sec" aria-labelledby="rec-h" id="record">
     <div class="wrap chapter">
-      <div class="ch-head"><span class="ch-no">Q&amp;A</span><h2 id="qa-h">Questions recruiters ask</h2></div>
-      <div class="qa" id="qa"></div>
+      <div class="ch-head"><span class="ch-no">The</span><h2 id="rec-h">Record</h2></div>
+      <p class="note-inline" style="margin:0" id="rec-note">Tap any role for the detail.</p>
+      <div class="record" id="rec"></div>
+      <div class="creds">
+        <div><strong>UT Dallas</strong><span>M.S. Accounting &amp; Analytics (STEM), Jindal School of Management. GPA 3.6. Jan 2026 to May 2027.</span></div>
+        <div><strong>CPA, CISA and CIA</strong><span>CPA candidate, eligible; AUD planned for Spring 2027. CISA exam planned for Spring 2027. CIA planned for Spring 2027.</span></div>
+        <div><strong>U.S. coursework</strong><span>Advanced Auditing (ACCT 6392) at UT Dallas, an 8-week course taught by an audit director from BDO, covering internal controls, internal audit, compliance and the use of AI and process automation in audits. U.S. GAAP reporting coursework. Hands-on use of AI audit tools; works with Claude and Microsoft Copilot.</span></div>
+        <div><strong>Work authorization</strong><span>F-1 student. Internship via CPT; after graduation in May 2027, eligible for up to 36 months of work authorization on STEM OPT.</span></div>
+        <div><strong>ICAI</strong><span>Chartered Accountant, Associate Member (ACA), Sep 2013. DISA, Information Systems Audit, June 2018.</span></div>
+        <div><strong>Certifications</strong><span>IFRS (KPMG), Advanced Excel (Koenig), Data Analytics (INSAID). 2018 to 2024.</span></div>
+        <div><strong>Bharathiar University</strong><span>B.Com, 7th rank among about 5,000 students across 100+ affiliated colleges.</span></div>
+        <div><strong>Tools</strong><ul class="skillrow"><li>SAP S/4HANA</li><li>Oracle</li><li>Tally</li><li>IDEA</li><li>Alteryx</li><li>SQL</li><li>Tableau</li><li>Advanced Excel</li></ul></div>
+        <div><strong>AI tools</strong><ul class="skillrow"><li>Claude</li><li>Microsoft Copilot</li></ul></div>
+        <div><strong>Frameworks</strong><ul class="skillrow"><li>U.S. GAAP coursework</li><li>IFRS</li><li>Ind AS</li><li>PCAOB</li><li>CARO</li></ul></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="grp" id="g-about">
+  <section class="sec" aria-labelledby="four-h" id="four">
+    <div class="wrap chapter">
+      <div class="ch-head"><span class="ch-no">4</span><h2 id="four-h">The four traits recruiters weigh</h2></div>
+      <p class="note-inline" style="margin:0">Big 4 recruiters look for work ethic, communication, leadership and culture fit, and read leadership in officer and volunteer roles. Here is Sri on each, with the people who saw it.</p>
+      <div class="four">
+        <article class="trait4"><div class="t-top"><span class="t-no">i</span><h3>Work ethic</h3></div>
+          <ul><li>GPA 3.6 in a STEM M.S. while working as a TA and researcher.</li><li>B.Com 7th rank among about 5,000 students.</li><li>Chartered Accountant and audit Partner; CPA candidate (AUD planned Spring 2027); CISA and CIA planned.</li></ul>
+          <q>She was also reliable in all the unglamorous ways that matter. She was on time every session and handled what needed doing before I asked.”<small>Tyler Alley, Managing Principal, Rose City Partners</small></q></article>
+        <article class="trait4"><div class="t-top"><span class="t-no">ii</span><h3>Communication</h3></div>
+          <ul><li>Teaching assistant for several UT Dallas faculty.</li><li>Trained audit clerks and finance teams; teaches Tamil to children.</li><li>Treasurer, University Toastmasters of Dallas (elected Nov 2026).</li></ul>
+          <q>Sri was an excellent communicator who kept projects moving forward through timely updates and thoughtful collaboration.”<small>Marie Cloud, supervisor, summer student role</small></q></article>
+        <article class="trait4"><div class="t-top"><span class="t-no">iii</span><h3>Leadership</h3></div>
+          <ul><li>Treasurer, University Toastmasters of Dallas.</li><li>Audit firm Partner with signing authority.</li><li>Sub-committee member, ICAI Dallas-Fort Worth; helped organize the ICAI International Conference with ICAI India, New Delhi (350+ attendees).</li><li>Full-day volunteer at the IIA Super Conference at UT Dallas (700+ professionals).</li></ul>
+          <q>…a responsible and dependable leader and a delight to work with.”<small>Sindhuri Balaraman, Financial Analyst, 20Cube Logistics</small></q></article>
+        <article class="trait4"><div class="t-top"><span class="t-no">iv</span><h3>Culture fit</h3></div>
+          <ul><li>Team entries: Crowe Fall 2026 case competition, two team analytics projects, a 3-person research team.</li><li>Active in The Accounting Club, AI Biz, EnVision and the International Student Association.</li><li>Volunteer accountant and teacher at Agasthiar Academy.</li></ul>
+          <q>Smart, proactive, and adds value beyond the job description. I'd work with her again without hesitation.”<small>Tyler Alley, Managing Principal, Rose City Partners</small></q></article>
+      </div>
+      <p class="four-src">Traits from <a href="https://www.kenan-flagler.unc.edu/news/what-big-4-recruiters-are-really-looking-for/" target="_blank" rel="noopener">UNC Kenan-Flagler, "What Big 4 recruiters are really looking for"</a>. Quotes are from LinkedIn recommendations.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="want-h" id="looking">
+    <div class="wrap chapter">
+      <div class="ch-head"><span class="ch-no">Wanted</span><h2 id="want-h">What she's looking for</h2></div>
+      <dl class="want">
+        <div><dt>Roles</dt><dd id="want-roles"></dd></div>
+        <div><dt>Level</dt><dd>Internship; staff accountant or associate; experienced associate or senior.</dd></div>
+        <div><dt>Where and when</dt><dd>Dallas, Chicago or the Washington DC area; open to relocation. From January 2027, internship or full-time, 40 hours a week.</dd></div>
+        <div><dt>Setting</dt><dd>On-site, hybrid or remote. Client-site travel is welcome.</dd></div>
+        <div><dt>Work authorization</dt><dd>F-1 student. Internship via CPT; after graduation in May 2027, eligible for up to 36 months of STEM OPT.</dd></div>
+        <div><dt>The right team</dt><dd>Hands-on exposure across business areas, building toward a leadership role. Audit work that uses data analytics and AI. A team that plans ahead and keeps a sustainable pace.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -558,26 +599,15 @@ h2[id], #record, #case, #looking, #four{scroll-margin-top:120px}
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="rec-h" id="record">
+  <section class="sec" aria-labelledby="qa-h">
     <div class="wrap chapter">
-      <div class="ch-head"><span class="ch-no">The</span><h2 id="rec-h">Record</h2></div>
-      <p class="note-inline" style="margin:0" id="rec-note">Tap any role for the detail.</p>
-      <div class="record" id="rec"></div>
-      <div class="creds">
-        <div><strong>UT Dallas</strong><span>M.S. Accounting &amp; Analytics (STEM), Jindal School of Management. GPA 3.6. Jan 2026 to May 2027.</span></div>
-        <div><strong>CPA, CISA and CIA</strong><span>CPA candidate, eligible; AUD planned for Spring 2027. CISA exam planned for Spring 2027. CIA planned for Spring 2027.</span></div>
-        <div><strong>U.S. coursework</strong><span>Advanced Auditing (ACCT 6392) at UT Dallas, an 8-week course taught by an audit director from BDO, covering internal controls, internal audit, compliance and the use of AI and process automation in audits. U.S. GAAP reporting coursework. Hands-on use of AI audit tools; works with Claude and Microsoft Copilot.</span></div>
-        <div><strong>Work authorization</strong><span>F-1 student. Internship via CPT; after graduation in May 2027, eligible for up to 36 months of work authorization on STEM OPT.</span></div>
-        <div><strong>ICAI</strong><span>Chartered Accountant, Associate Member (ACA), Sep 2013. DISA, Information Systems Audit, June 2018.</span></div>
-        <div><strong>Certifications</strong><span>IFRS (KPMG), Advanced Excel (Koenig), Data Analytics (INSAID). 2018 to 2024.</span></div>
-        <div><strong>Bharathiar University</strong><span>B.Com, 7th rank among about 5,000 students across 100+ affiliated colleges.</span></div>
-        <div><strong>Tools</strong><ul class="skillrow"><li>SAP S/4HANA</li><li>Oracle</li><li>Tally</li><li>IDEA</li><li>Alteryx</li><li>SQL</li><li>Tableau</li><li>Advanced Excel</li></ul></div>
-        <div><strong>AI tools</strong><ul class="skillrow"><li>Claude</li><li>Microsoft Copilot</li></ul></div>
-        <div><strong>Frameworks</strong><ul class="skillrow"><li>U.S. GAAP coursework</li><li>IFRS</li><li>Ind AS</li><li>PCAOB</li><li>CARO</li></ul></div>
-      </div>
+      <div class="ch-head"><span class="ch-no">Q&amp;A</span><h2 id="qa-h">Questions recruiters ask</h2></div>
+      <div class="qa" id="qa"></div>
     </div>
   </section>
+  </div>
 
+  <div class="grp" id="g-contact">
   <section class="sec ask" aria-labelledby="ask-h">
     <div class="wrap chapter">
       <div class="ch-head"><span class="ch-no">Ask</span><h2 id="ask-h">Ask about Sri</h2></div>
@@ -634,6 +664,8 @@ h2[id], #record, #case, #looking, #four{scroll-margin-top:120px}
       <div id="admin-list"></div>
     </div>
   </section>
+  </div>
+
 </main>
 <footer><div class="wrap"><span>The Ledger Profile · Sriniranjini (Sri) Paulsamy, ACA</span><span id="foot-ed"></span></div></footer>
 
@@ -655,10 +687,12 @@ const CH = {
       "At 20Cube Logistics she owned the month-end close within a 14-entity group consolidation spanning 10 countries, drafted the audit schedules and related notes that KPMG verified, and gathered audit support from the AR, AP, revenue and payroll teams, following up open items so auditor queries stayed to a minimum.",
       "She supported NYSE listing readiness, helping finalize financial statements in line with PCAOB standards, and cut monthly MIS reporting from 20 days to 8 by automating reports. The company had rehired her into the role on the strength of her earlier work as its Corporate Tax Manager.",
       "Before that, at Suguna Holdings, she tracked and resolved audit nonconformities with business-unit owners, implemented controls and SOPs across subsidiaries, and advised business heads on budgets and USD 200K to 500K capital decisions."] },
-  tax:{ title:"Ten jurisdictions, zero late filings", callout:"10", small:"tax jurisdictions on one dashboard",
+  tax:{ title:"One tax desk, a whole group", callout:"USD 200K+", small:"tax refund recovered, with interest",
     paras:[
-      "As Corporate Tax Manager at 20Cube, Sri built a dashboard tracking filing deadlines, liabilities and penalties across 10 jurisdictions outside the U.S., which ended late filings and penalties. She partnered with KPMG (India) and BDO (Kenya, Uganda) on due diligence.",
-      "Earlier, as Credit Risk and Compliance Manager at ICICI Bank, she underwrote business loans and monitored compliance, flagging delinquent advances early and keeping a zero-default portfolio."] },
+      "As Corporate Tax Manager at 20Cube Logistics, Sri handled tax for every entity in the group across its countries, with one direct report. She reconciled tax returns to the books, computed allowances, disallowances and advance tax payable, and worked with the statutory auditors on year-end tax provisions.",
+      "She coordinated filings and assessments with whichever audit or local CPA firm served each country that year, including Grant Thornton in Australia, Baker Tilly in Uganda and BDO on a Kenya tax assessment. She recovered a tax refund of over USD 200K with interest, freeing cash flow, and kept management's tax position clear at any time, so taxes could be planned and late-filing interest and penalties fell.",
+      "She was part of designing the group's intercompany charges and transfer pricing documentation, and cleared every tax point in KPMG's due diligence questionnaire for the company's investment funding. Her work in the role led the company to rehire her in 2022 as Senior Finance Manager.",
+      "In the U.S. she has completed Taxation II (ACCT 6353, entity taxation of corporations and partnerships) in her M.S. and is preparing for the IRS VITA certification."] },
   campus:{ title:"The classroom and the research", callout:"720+", small:"peer feedbacks consolidated automatically",
     paras:[
       "Sri relocated to the United States in 2024 and began the M.S. in Accounting &amp; Analytics at UT Dallas in January 2026. As a teaching assistant for Prof. Mary Beth Goodrich she automated the consolidation of 720+ peer feedbacks from 90+ students in 10 teams, cutting days of manual work to hours. <a href=\"#case\">See the system ↓</a>",
@@ -679,61 +713,67 @@ const CH = {
 };
 /* ---------- Editions ---------- */
 const ED = {
-  general:{ label:"Main edition", kicker:"Profile",
+  general:{ label:"All roles", kicker:"Profile",
     h:"She signed the audit opinions. <em>Now she is earning them again, in America.</em>",
     dek:"A Chartered Accountant and former audit firm Partner, now earning a U.S. M.S. (May 2027) with her first CPA exams planned for Spring 2027, available from January 2027 for roles in Dallas, Chicago or the Washington DC area.",
     lede:"Sriniranjini Paulsamy, Sri to everyone who works with her, has seen audit from both chairs. As a Partner with signing authority in India she <mark>owned planning, risk assessment and sign-off</mark> on statutory audits with no audit queries raised. Then she spent three years on the client side of Big 4 audits, owning the month-end close within a 14-entity group.",
     order:["partner","close","campus","tax","community","next"], pdf:"general" },
+  tax:{ label:"Tax", kicker:"Tax edition",
+    h:"Every entity's tax, <em>one desk.</em>",
+    dek:"Corporate Tax Manager for a multi-country logistics group, then its Senior Finance Manager. Now building U.S. tax depth through M.S. coursework and VITA.",
+    lede:"As Corporate Tax Manager at 20Cube Logistics, Sri <mark>handled tax for every entity in the group across its countries</mark>: reconciling returns to the books, working with the statutory auditors on year-end tax provisions, and coordinating filings and assessments with the audit and local CPA firms in each country. She recovered a tax refund of over USD 200K with interest and was part of designing the group's intercompany charges and transfer pricing documentation. In the U.S. she has completed Taxation II (corporations and partnerships), is preparing for the IRS VITA certification, and is applying for tax roles at associate level.",
+    order:["tax","close","partner","campus","next","community"], pdf:"accounting" },
   "internal-audit":{ label:"Internal audit", kicker:"Internal audit edition",
     h:"Controls tested at the source. <em>Ready for internal audit.</em>",
     dek:"Walkthroughs, vouching and tracing, controls built across subsidiaries: statutory audit experience that carries straight into internal audit, now on the CISA, CIA and CPA track.",
     lede:"Sri has not yet held an internal audit role, but the core of the work is familiar. In her statutory audits she <mark>walked the processes, vouched and traced transactions, tested intercompany balances and lease accounting, and checked approvals against board minutes</mark>, reporting control gaps to management and tracking them to resolution. At Suguna Holdings she resolved audit nonconformities with business-unit owners and built controls and SOPs across subsidiaries. She holds ICAI's DISA, has the CISA exam planned for Spring 2027 and the CIA planned, and is an active IIA member.",
     order:["partner","close","next","campus","community","tax"], pdf:"internal-audit" },
-  assurance:{ label:"Assurance", kicker:"Assurance edition",
-    h:"Partner sign-off, <em>both sides of the table.</em>",
-    dek:"She owned audit opinions as a Partner, then supported KPMG audits as the client. Now she is on the U.S. CPA track.",
-    lede:"Few candidates have signed an audit opinion. Sri has: as a Partner with signing authority she <mark>owned planning, risk assessment and sign-off on 3 to 5 statutory audits</mark>, plus statutory bank audits, with no audit queries raised. She then spent three years on the client side of Big 4 (KPMG) audits, including PCAOB-standard NYSE listing readiness.",
-    order:["partner","close","campus","next","community","tax"], pdf:"assurance" },
   accounting:{ label:"Accounting & reporting", kicker:"Accounting edition",
     h:"Five countries closed. <em>Twenty days cut to eight.</em>",
     dek:"Month-end close inside a 14-entity consolidation, automated MIS and audit-ready schedules. Now a CPA candidate.",
     lede:"Sri's reporting work is measured in days saved. At 20Cube Logistics she <mark>owned the month-end close within a 14-entity group consolidation spanning 10 countries</mark> and cut monthly MIS reporting from 20 days to 8 by automating reports. Her schedules kept Big 4 audit queries to a minimum, and her tax dashboard ended late filings across 10 jurisdictions.",
-    order:["close","tax","partner","campus","next","community"], pdf:"accounting" }
+    order:["close","tax","partner","campus","next","community"], pdf:"accounting" },
+  assurance:{ label:"Assurance", kicker:"Assurance edition",
+    h:"Partner sign-off, <em>both sides of the table.</em>",
+    dek:"She owned audit opinions as a Partner, then supported KPMG audits as the client. Now she is on the U.S. CPA track.",
+    lede:"Few candidates have signed an audit opinion. Sri has: as a Partner with signing authority she <mark>owned planning, risk assessment and sign-off on 3 to 5 statutory audits</mark>, plus statutory bank audits, with no audit queries raised. She then spent three years on the client side of Big 4 (KPMG) audits, including PCAOB-standard NYSE listing readiness.",
+    order:["partner","close","campus","next","community","tax"], pdf:"assurance" }
 };
 const ED_KEYS = Object.keys(ED);
 const ROMAN = ["I","II","III","IV","V","VI"];
 
 /* ---------- Record ---------- */
 const REC = [
-  { when:"Mar 2022 to Jan 2024", role:"Senior Finance Manager, Financial Reporting", org:"20Cube Logistics Solutions, India", ed:["general","internal-audit","assurance","accounting"],
+  { when:"Mar 2022 to Jan 2024", role:"Senior Finance Manager, Financial Reporting", org:"20Cube Logistics Solutions, India", ed:["general","tax","internal-audit","assurance","accounting"],
     pts:["Owned the month-end close within a 14-entity group consolidation spanning 10 countries.","Drafted the audit schedules and related notes for cash, receivables, fixed assets, prepaids, payables, accruals and debt, which KPMG verified; led a team of up to 5.","Gathered and organized Big 4 (KPMG) audit support from AR, AP, revenue and payroll teams; followed up open items, keeping auditor queries to a minimum.","Supported NYSE listing readiness, helping finalize financial statements in line with PCAOB standards.","Cut monthly MIS reporting from 20 days to 8 by automating reports."] },
   { when:"Jul 2020 to Mar 2022", role:"Strategic Finance & Planning Manager", org:"Suguna Holdings, India", ed:["general","internal-audit","accounting"],
     pts:["Tracked and resolved audit nonconformities with business-unit owners.","Implemented controls and SOPs across subsidiaries.","Advised business heads on budgets, variance reviews and USD 200K to 500K capital decisions."] },
-  { when:"Mar 2019 to Apr 2020", role:"Corporate Tax Manager", org:"20Cube Logistics Solutions, India", ed:["general","accounting"],
-    pts:["Built a dashboard tracking deadlines, liabilities and penalties across 10 jurisdictions, ending late filings and penalties; one direct report.","Partnered with KPMG (India) and BDO (Kenya, Uganda) on due diligence."] },
+  { when:"Mar 2019 to Apr 2020", role:"Corporate Tax Manager", org:"20Cube Logistics Solutions, India", ed:["general","tax","accounting"],
+    pts:["Handled tax for every entity in the group across its countries, with one direct report; reconciled tax returns to the books and computed allowances, disallowances and advance tax payable.","Worked with the statutory auditors on year-end tax provisions; coordinated filings and assessments with Grant Thornton (Australia), Baker Tilly (Uganda) and BDO (a Kenya tax assessment).","Recovered a tax refund of over USD 200K with interest; part of designing intercompany charges and transfer pricing documentation; cleared every tax point in KPMG's due diligence for investment funding."] },
   { when:"Sep 2016 to Feb 2019", role:"Statutory Audit Lead (Partner)", org:"Venkat & Vasan, India", ed:["general","internal-audit","assurance"],
     pts:["Partner with signing authority. Led 3 to 5 statutory audits, including HLL Biotech, directing a team of up to 4; owned planning, risk assessment and sign-off with no audit queries raised.","Statutory branch audit of Andhra Bank, Trichy branch, Tamil Nadu (now part of Union Bank of India), a high-volume lending branch; identified loans meeting NPA criteria that had not been classified as such, recommended reclassification, and reported to the regional and head offices as RBI rules require.","Statutory audit fieldwork: walkthroughs, vouching and tracing, intercompany transactions, lease accounting, approval checks against board minutes; control gaps reported to management and tracked to resolution.","Coordinated documentation requests with client teams; trained audit clerks; prepared CARO reporting and variance analysis."] },
   { when:"May 2014 to Sep 2016", role:"Credit Risk & Compliance Manager", org:"ICICI Bank, India", ed:["general","internal-audit"],
     pts:["Underwrote business loans and monitored compliance; flagged delinquent advances early, keeping a zero-default portfolio."] },
-  { when:"Mar 2009 to Apr 2014", role:"Career break", org:"Family; completed Chartered Accountancy (ICAI), Sep 2013", ed:["general","internal-audit","assurance","accounting"], pts:[] },
+  { when:"Mar 2009 to Apr 2014", role:"Career break", org:"Family; completed Chartered Accountancy (ICAI), Sep 2013", ed:["general","tax","internal-audit","assurance","accounting"], pts:[] },
   { when:"Mar 2006 to Mar 2009", role:"Articled Assistant, Statutory Audit", org:"VKS Aiyer, Coimbatore, India", ed:["general","assurance","accounting"],
     pts:["Vouching, journal review and ledger scrutiny with reconciliations; documented audit trails and notes to accounts.","Verified books of accounts and secretarial-record compliance across client engagements."] },
-  { when:"May 2026 to present", role:"Teaching Assistant and researcher", org:"UT Dallas", ed:["general","internal-audit","assurance","accounting"],
+  { when:"May 2026 to present", role:"Teaching Assistant and researcher", org:"UT Dallas", ed:["general","tax","internal-audit","assurance","accounting"],
     pts:["Teaching assistant for UT Dallas faculty, including Prof. Mary Beth Goodrich (automated consolidation of 720+ peer feedbacks from 90+ students in 10 teams), Real Estate Principles (REAL/FIN 3305) in Summer 2026, and Healthcare Management.","Research: agentic AI in audit, AICPA and PCAOB documentation, 3 practitioner interviews.","Coursework: Advanced Auditing (ACCT 6392), taught by a BDO audit director.","Participated in the Crowe Fall 2026 National Case Competition as a team member.","Projects: fraud analytics in IDEA, Alteryx and Tableau; Bank of America loan-loss provision validation."] }
 ];
 
 /* ---------- Q&A (grounded answers) ---------- */
 const QA = [
-  ["Why is a former Partner looking at internships and staff roles?", "Sri relocated to the United States in 2024 and is building U.S. credentials: the M.S. at UT Dallas (May 2027), the CPA (AUD planned for Spring 2027) and the CISA. An internship lets her apply her audit experience under U.S. standards while she completes them.", ["general","assurance","internal-audit","accounting"]],
-  ["Is she a CPA?", "Not yet. She is an eligible CPA candidate with AUD planned for Spring 2027. She has been a Chartered Accountant (ACA, ICAI) since 2013.", ["general","assurance","accounting","internal-audit"]],
+  ["Why is a former Partner looking at internships and staff roles?", "Sri relocated to the United States in 2024 and is building U.S. credentials: the M.S. at UT Dallas (May 2027), the CPA (AUD planned for Spring 2027) and the CISA. An internship lets her apply her audit experience under U.S. standards while she completes them.", ["general","assurance","internal-audit","accounting","tax"]],
+  ["Is she a CPA?", "Not yet. She is an eligible CPA candidate with AUD planned for Spring 2027. She has been a Chartered Accountant (ACA, ICAI) since 2013.", ["general","assurance","accounting","internal-audit","tax"]],
   ["Does she have SOX experience?", "Not on the job yet. She completed Advanced Auditing (ACCT 6392) at UT Dallas, an 8-week course taught by an audit director from BDO, covering internal controls, internal audit, compliance and the use of AI and process automation in audits. In her statutory audits she used risk-based planning, tested control design and operating effectiveness, performed walkthroughs and tracked control gaps to resolution.", ["internal-audit","assurance","general"]],
   ["How much U.S. GAAP experience does she have?", "Her hands-on reporting is mainly IFRS and Ind AS. She supported PCAOB-standard financial statements for an NYSE listing readiness effort, and is taking U.S. GAAP reporting coursework in her M.S.", ["accounting","assurance","general"]],
   ["Has she worked in internal audit?", "Not in a dedicated internal audit role. Her statutory audits covered much of the same ground: process walkthroughs, vouching and tracing, intercompany transactions, lease accounting, approval checks against board minutes, and control gaps reported to management and tracked to resolution. She also built controls and SOPs across subsidiaries at Suguna Holdings, holds ICAI's DISA, and is an active IIA member with the CISA and CIA planned for Spring 2027.", ["internal-audit","general","assurance"]],
-  ["What is her work authorization?", "F-1 student. Internship via CPT; after graduation in May 2027, eligible for up to 36 months of work authorization on STEM OPT.", ["general","internal-audit","assurance","accounting"]],
+  ["What tax experience does she have?", "As Corporate Tax Manager at 20Cube Logistics she handled tax for every entity in the group across its countries, with one direct report: reconciling returns to the books, computing allowances, disallowances and advance tax, working with the statutory auditors on year-end provisions, and coordinating filings and assessments with Grant Thornton, Baker Tilly and BDO. She recovered a refund of over USD 200K with interest. In the U.S. she has completed Taxation II and is preparing for the IRS VITA certification.", ["tax","general","accounting"]],
+  ["What is her work authorization?", "F-1 student. Internship via CPT; after graduation in May 2027, eligible for up to 36 months of work authorization on STEM OPT.", ["general","internal-audit","assurance","accounting","tax"]],
   ["Is she pursuing the CIA?", "Yes. She plans to start the CIA in Spring 2027, alongside the CISA and the CPA (AUD). She already holds ICAI's DISA and is an active IIA member.", ["internal-audit","general","assurance","accounting"]],
-  ["When and where can she work?", "In Dallas, Chicago or the Washington DC area (open to relocation), from January 2027, in an internship or a full-time role, 40 hours a week.", ["general","internal-audit","assurance","accounting"]],
-  ["Which tools does she use?", "SAP S/4HANA, Oracle, Tally, IDEA, Alteryx, SQL, Tableau and Advanced Excel. She also uses Claude and Microsoft Copilot daily for research, drafting and workflow automation.", ["accounting","internal-audit","general","assurance"]],
-  ["What is she like to work with?", "A process fixer who looks for the faster, cleaner way; calm under audit and close deadlines; a teacher at heart (TA, Tamil teacher, trainer of audit clerks); and a community builder at ICAI DFW and the IIA.", ["general","internal-audit","assurance","accounting"]],
+  ["When and where can she work?", "In Dallas, Chicago or the Washington DC area (open to relocation), from January 2027, in an internship or a full-time role, 40 hours a week.", ["general","internal-audit","assurance","accounting","tax"]],
+  ["Which tools does she use?", "SAP S/4HANA, Oracle, Tally, IDEA, Alteryx, SQL, Tableau and Advanced Excel. She also uses Claude and Microsoft Copilot daily for research, drafting and workflow automation.", ["accounting","internal-audit","general","assurance","tax"]],
+  ["What is she like to work with?", "A process fixer who looks for the faster, cleaner way; calm under audit and close deadlines; a teacher at heart (TA, Tamil teacher, trainer of audit clerks); and a community builder at ICAI DFW and the IIA.", ["general","internal-audit","assurance","accounting","tax"]],
   ["What is her research about?", "How AI agents that plan and perform audit procedures change audit evidence, review and documentation, and what that means for CPA skills, the CPA Exam and curricula. It includes AICPA and PCAOB standards and 3 practitioner interviews.", ["general","assurance","internal-audit"]]
 ];
 
@@ -744,6 +784,29 @@ $("rec").innerHTML = REC.map((r,i) => `<details class="rec" id="rec-${i}" ${r.pt
 document.querySelectorAll(".rec[data-empty] summary").forEach(s => s.addEventListener("click", e => e.preventDefault()));
 
 let current = "general";
+/* ---------- Section tabs (top row) and role lens (second row, under Experience) ---------- */
+const MAST = document.querySelector(".mast"), GRPS = ["experience","work","credentials","about","contact"];
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let secLock = 0, curSec = "experience";
+function setSec(id){
+  if (id === curSec) return; curSec = id;
+  document.querySelectorAll(".sx").forEach(b => b.setAttribute("aria-current", String(b.dataset.t === id)));
+  $("lens").hidden = id !== "experience";
+}
+$("sections").addEventListener("click", ev => {
+  const b = ev.target.closest(".sx"); if (!b) return;
+  const id = b.dataset.t; secLock = Date.now(); setSec(id);
+  const g = $("g-" + id);
+  const y = id === "experience" ? 0 : g.getBoundingClientRect().top + scrollY - MAST.offsetHeight + 1;
+  scrollTo({ top:y, behavior: RM ? "auto" : "smooth" });
+});
+let spy = false;
+addEventListener("scroll", () => { if (spy) return; spy = true; requestAnimationFrame(() => { spy = false;
+  if (Date.now() - secLock < 900) return;
+  const edge = MAST.offsetHeight + 60; let id = "experience";
+  for (const g of GRPS) { const el = $("g-" + g); if (el && el.getBoundingClientRect().top <= edge) id = g; }
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = "contact";
+  setSec(id); }); }, { passive:true });
 function render(k){
   const e = ED[k]; current = k;
   document.querySelectorAll(".ed").forEach(b => b.setAttribute("aria-current", b.dataset.k === k));
@@ -755,7 +818,7 @@ function render(k){
       <div class="ch-body"><div class="ch-text">${c.paras.map(p => `<p>${p}</p>`).join("")}</div>
       <p class="callout">${c.callout}<small>${c.small}</small></p></div>
     </div></section>`; }).join("");
-  const qs = QA.slice().sort((a,b) => a[2].indexOf(k) - b[2].indexOf(k));
+  const rk = q => { const n = q[2].indexOf(k); return n < 0 ? 99 : n; }; const qs = QA.slice().sort((a,b) => rk(a) - rk(b));
   $("qa").innerHTML = qs.map((q,i) => `<details ${i === 0 ? "open" : ""}><summary><span class="q">Q</span><span class="qt">${esc(q[0])}</span><span class="tog" aria-hidden="true"></span></summary><div class="a"><b>A</b><p>${esc(q[1])}</p></div></details>`).join("");
   REC.forEach((r,i) => $("rec-" + i).classList.toggle("dim", !r.ed.includes(k)));
   $("rec-note").textContent = k === "general" ? "Tap any role for the detail." : `Roles most relevant to ${e.label.toLowerCase()} are shown in full; others are dimmed. Tap any role for the detail.`;
@@ -763,7 +826,7 @@ function render(k){
   $("foot-ed").textContent = e.label;
   renderChecklist(k);
   renderWords(k);
-  $("want-roles").textContent = { general:"Assurance, internal audit, and accounting and reporting.", "internal-audit":"Internal audit first; also assurance, and accounting and reporting.", assurance:"Assurance first; also internal audit, and accounting and reporting.", accounting:"Accounting and reporting first; also assurance and internal audit." }[k];
+  $("want-roles").textContent = { general:"Tax, internal audit, accounting and reporting, and assurance.", tax:"Tax first, at associate level; also internal audit, accounting and reporting, and assurance.", "internal-audit":"Internal audit first; also tax, accounting and reporting, and assurance.", assurance:"Assurance first; also tax, internal audit, and accounting and reporting.", accounting:"Accounting and reporting first; also tax, internal audit and assurance." }[k];
   $("dl-note").textContent = "";
 }
 $("editions").addEventListener("click", ev => { const b = ev.target.closest(".ed"); if (!b) return; const k = b.dataset.k; location.hash = k === "general" ? "" : k; if (k === "general") route(); });
@@ -788,10 +851,14 @@ const CK = {
   sox:["prog","SOX and internal controls","Advanced Auditing (ACCT 6392) at UT Dallas, an 8-week course taught by an audit director from BDO, covering internal controls, internal audit, compliance and the use of AI and process automation in audits. No SOX testing on the job yet; has tested control design and operating effectiveness in statutory audits.","#qa-h"],
   gaap:["prog","U.S. GAAP","Hands-on reporting mainly IFRS and Ind AS; U.S. GAAP reporting coursework in the M.S.","#qa-h"],
   fit:["ok","Culture fit and teamwork","Five LinkedIn recommendations from managers, faculty and a peer call her proactive, dependable and a delight to work with. Team entries: Crowe Fall 2026 case competition (participant), two team analytics projects, a 3-person research team.","#words-h"],
+  taxexp:["ok","Tax compliance and provisions","Corporate Tax Manager for every entity in a multi-country group: returns reconciled to the books, year-end tax provisions with the statutory auditors, filings and assessments coordinated with Grant Thornton, Baker Tilly and BDO; refund of over USD 200K recovered with interest.","#ch-tax"],
+  tp:["ok","Intercompany and transfer pricing","Part of designing the group's intercompany charges and transfer pricing documentation; cleared every tax point in KPMG's due diligence for investment funding.","#ch-tax"],
+  taxus:["prog","U.S. tax","Taxation II (ACCT 6353: corporations and partnerships) completed at UT Dallas; preparing for the IRS VITA certification. No U.S. return preparation on the job yet.","#ch-tax"],
   auth:["ok","Work authorization","F-1 student. Internship via CPT; after graduation in May 2027, eligible for up to 36 months of work authorization on STEM OPT.","#ch-next"]
 };
 const CK_ED = {
   general:{ sub:"What audit and accounting recruiters screen for first, and where to find the proof on this page.", keys:["fund","big4","data","ai","comm","lead","fit","cpa","avail","auth","sox","gaap"] },
+  tax:{ sub:"What tax hiring managers screen for in an associate, and where to find the proof on this page.", keys:["taxexp","tp","taxus","close","data","comm","fit","cpa","avail","auth"] },
   "internal-audit":{ sub:"Internal audit hiring managers rank communication, data analytics, internal auditing and governance highest (IIA Internal Audit Foundation, 2024). Here is the evidence for each.", keys:["ia","comm","data","gov","cert","sox","ai","lead","fit","avail","auth"] },
   assurance:{ sub:"Assurance recruiters look for audit fundamentals, data fluency, judgment over AI-assisted work, communication and leadership. Here is the evidence for each.", keys:["fund","big4","data","ai","comm","lead","fit","ethic","cpa","sox","avail","auth","gaap"] },
   accounting:{ sub:"Accounting and reporting managers look for close and consolidation experience, efficiency, systems skills and audit readiness. Here is the evidence for each.", keys:["close","auto","data","big4","comm","fit","ethic","cpa","gaap","avail","auth"] }
@@ -982,6 +1049,7 @@ FACTS:
 ${FACTS}`;
 }
 const SUGG = { general:["What makes Sri different from other candidates?","What is she like to work with?","When can she start?"],
+  tax:["What tax experience does she have?","Is she a CPA?","When can she start?"],
   "internal-audit":["What internal audit skills does she bring?","Does she have SOX experience?","Is she pursuing the CISA or CIA?"],
   assurance:["Has she signed audit opinions?","What Big 4 exposure does she have?","Is she a CPA?"],
   accounting:["What close and consolidation work has she done?","Which tools does she use?","How much U.S. GAAP does she know?"] };
