@@ -133,6 +133,7 @@ h1 em{font-style:italic; font-weight:400}
 h2{font-family:var(--display); font-weight:600; font-size:clamp(28px, 6vw, 46px); line-height:1.05; letter-spacing:-.01em; margin:0; text-wrap:balance}
 .ch-body{display:grid; gap:18px}
 .ch-text p{margin:0 0 1em; max-width:64ch}
+.side-photo{display:none}
 .callout{font-family:var(--display); font-size:clamp(30px, 7.4vw, 50px); line-height:1.02; font-weight:600; margin:0; padding:14px 0; border-block:1px solid var(--ink); text-wrap:balance}
 .callout small{display:block; font-family:var(--label); font-weight:600; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:8px}
 .chapter.lead .ch-no::after{content:" · lead story for this edition"; font-family:var(--label); font-style:normal; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); vertical-align:middle}
@@ -234,6 +235,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8p
   .lede-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:48px; align-items:start}
   .numbers{position:sticky; top:110px}
   .ch-body{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:48px; align-items:start}
+  .via-tab .side-photo{display:block; width:100%; height:auto; aspect-ratio:5/4; object-fit:cover; margin-top:24px}
   .chapter:nth-of-type(even) .ch-body{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
   .chapter:nth-of-type(even) .callout{order:-1}
   .traits{grid-template-columns:1fr 1fr; column-gap:40px}
@@ -826,7 +828,9 @@ function render(k){
     <section class="sec" aria-labelledby="ch-${id}"><div class="wrap chapter${i === 0 && k !== "general" ? " lead" : ""}">
       <div class="ch-head"><span class="ch-no">${ROMAN[i]}</span><h2 id="ch-${id}">${c.title}</h2></div>
       <div class="ch-body"><div class="ch-text">${c.paras.map(p => `<p>${p}</p>`).join("")}</div>
-      <p class="callout">${c.callout}<small>${c.small}</small></p></div>
+      ${i === 0 && k !== "general"
+        ? `<div class="ch-side"><p class="callout">${c.callout}<small>${c.small}</small></p><img class="side-photo" src="${document.querySelector(".photo img").src}" alt="Portrait of Sri Paulsamy"></div>`
+        : `<p class="callout">${c.callout}<small>${c.small}</small></p>`}</div>
     </div></section>`; }).join("");
   const rk = q => { const n = q[2].indexOf(k); return n < 0 ? 99 : n; }; const qs = QA.slice().sort((a,b) => rk(a) - rk(b));
   $("qa").innerHTML = qs.map((q,i) => `<details ${i === 0 ? "open" : ""}><summary><span class="q">Q</span><span class="qt">${esc(q[0])}</span><span class="tog" aria-hidden="true"></span></summary><div class="a"><b>A</b><p>${esc(q[1])}</p></div></details>`).join("");
@@ -843,9 +847,14 @@ $("editions").addEventListener("click", ev => { const b = ev.target.closest(".ed
   render(k); $("admin-sec").hidden = true;
   /* Land on the chapter for the chosen role; "All roles" returns to the top. */
   const t = k === "general" ? null : $("ch-" + ED[k].order[0]).closest("section");
+  /* The side photo shows only on arrival by tab; it goes away once the main photo is back in view. */
+  document.body.classList.toggle("via-tab", !!t);
   secLock = Date.now(); setSec("experience");
   scrollTo({ top: t ? t.getBoundingClientRect().top + scrollY - MAST.offsetHeight + 1 : 0, behavior: RM ? "auto" : "smooth" }); });
 window.addEventListener("popstate", route);
+addEventListener("scroll", () => {
+  if (Date.now() - secLock > 1500 && document.querySelector(".cover .photo").getBoundingClientRect().bottom > MAST.offsetHeight) document.body.classList.remove("via-tab");
+}, { passive:true });
 
 
 /* ---------- Recruiter's checklist (criteria from hiring research, evidence from the record) ---------- */
